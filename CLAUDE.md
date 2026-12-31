@@ -12,7 +12,16 @@ Paketname `de.tinnituspraxis.tracker`, Organisationskonto Tinnituspraxis Seedorf
 
 ---
 
-## Aktueller Stand (Cache v39 / App v3.4)
+## Aktueller Stand: v3.5 (Cache v40, versionCode 5), Stand 31.12.2026
+Web-Version (PWA, auch iPhone) am 31.12.2026 veröffentlicht. Play Store: interner Test auf Boris' Handy erfolgreich, alle alten Einträge nach dem Update vorhanden. Freigabe für alle (Produktion) macht Boris in der Play Console, **Bestätigung steht noch aus**. AAB: `TinnitusTracker-v3.5.aab`. Die GitHub-APK (Sideload-Rückfall) steht weiter auf v3.4.
+- **Nachtragen für beliebige Tage:** Auswahl „Heute / Gestern / Anderer Tag" oben auf „Eintragen" (`dayMode`, `otherDay`, `trackDay()`). Zukunft gesperrt, belegte Tageszeiten gesperrt. Beim Tabwechsel und nach Mitternacht springt die Auswahl auf „Heute".
+- **Sortierung:** Diagramm, Trend und PDF-Diagramm sortieren über `chronological()` nach Tag und Tageszeit, vorher nach Eingabereihenfolge. Nachgetragene Einträge bekommen als `datetime` 8, 13 oder 20 Uhr des gewählten Tages.
+- **Tagebuch:** Tage aus früheren Jahren zeigen das Jahr.
+- **Datenübernahme:** Schlüssel `tt_entries` und Datenformat unverändert, im Browser mit in v3.4 erzeugten Einträgen geprüft. Update Play Store auf Play Store übernimmt die Daten automatisch. Nur alte Sideload-APKs brauchen Export, Deinstallation, Neuinstallation, Import.
+- **Testweg für Updates:** AAB zuerst in den internen Test-Track der Play Console (Liste „Test-Liste Boris"), Einladungslink auf dem Handy öffnen. Das Update erschien nach rund 30 Minuten. Danach „Release hochstufen" auf Produktion. Eine lokal gebaute APK lässt sich wegen anderer Signatur nicht über die Store-Version installieren.
+- **Offen:** Nachtragen auf einem iPhone testen (Kalender). Idee für v3.6: Erinnerung an die Sicherung alle vier Wochen mit direktem Knopf.
+
+## Vorheriger Stand (Cache v39 / App v3.4)
 Alle drei Wege synchron live: PWA, GitHub-APK-Release, Play Store. Export/Import-Fix und ehrlicher Update-Hinweis bestätigt im Store.
 
 Alle App-Logik in `TinnitusTracker_Seedorf.html` – Vanilla JS/HTML/CSS, kein Build-Schritt.
@@ -157,6 +166,8 @@ Bei jeder inhaltlichen Änderung – **beide Vertriebswege bedienen, PWA/Sideloa
 ## Offene Punkte / Ideen
 
 🔴 hoch / 🟡 mittel / 🟢 niedrig
+
+🟢 **Totes Skript auf der Landingpage (gefunden 02.12.2026, Blog-Session):** `index.html` enthält am Ende noch Code für das entfernte Desktop-Hinweisfenster (`desktop-notice`, `app-btn`, `cta-btn`). Auf dem Computer wirft er beim Laden „Cannot read properties of null (reading style)“ in der Konsole. Für Besucher folgenlos, das Quentn-Formular 331 läuft. Lösung: die rund 15 Zeilen löschen, Versionierungs-Regel beachten.
 
 ### ✅ Erledigt (29.07.2026): Update-Check-Bug behoben + native Update-UI ehrlich gemacht
 Beim Prüfen der Idee "Update-Button für Play-Store-Build entfernen" fiel auf: `checkForUpdate()` verlinkte bei JEDER nativen Installation (Play Store UND Sideload) im Update-Fall auf die GitHub-APK (`apk.html`) – **derselbe Bug, den die Ohreninsel-App schon hatte** (LOG-028 dort). Das steckte bereits in der live veröffentlichten v3.1.

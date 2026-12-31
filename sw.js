@@ -1,4 +1,4 @@
-﻿const CACHE = 'tinnitus-tracker-v39'; // APP_VERSION: v3.4
+﻿const CACHE = 'tinnitus-tracker-v40'; // APP_VERSION: v3.5
 const FILES = [
   './TinnitusTracker_Seedorf.html',
   './manifest.json',
